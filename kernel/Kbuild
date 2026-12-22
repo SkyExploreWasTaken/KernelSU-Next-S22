@@ -55,6 +55,15 @@ kernelsu-objs += supercall/supercall.o
 kernelsu-objs += feature/adb_root.o
 
 kernelsu-objs += feature/selinux_hide.o
+
+ifeq ($(CONFIG_KSU_SAMSUNG_COMPAT),y)
+kernelsu-objs += samsung/samsung_compat.o
+ccflags-y += -DCONFIG_KSU_SAMSUNG_COMPAT=1
+endif
+ifeq ($(CONFIG_KSU_SOFT_REBOOT_GUARD),y)
+kernelsu-objs += samsung/soft_reboot_guard.o
+ccflags-y += -DCONFIG_KSU_SOFT_REBOOT_GUARD=1
+endif
 kernelsu-objs += feature/shell_su_adb_only.o
 
 ifdef KBUILD_EXTMOD

@@ -27,6 +27,9 @@
 #include "feature/shell_su_adb_only.h"
 #include "feature/sulog.h"
 #include "infra/symbol_resolver.h"
+#ifdef CONFIG_KSU_SAMSUNG_COMPAT
+#include "samsung/samsung_compat.h"
+#endif
 
 #if defined(__x86_64__) && !defined(CONFIG_KSU_X86_PATCH_SYSCALL_DISPATCHER)
 #include <asm/cpufeature.h>
@@ -139,6 +142,9 @@ int __init kernelsu_init(void)
 		return -ENOSYS;
 	}
 
+#ifdef CONFIG_KSU_SAMSUNG_COMPAT
+	ksu_samsung_compat_init();
+#endif
 	ksu_init_symbol_resolver();
 	ksu_syscall_hook_init();
 
@@ -234,6 +240,9 @@ void __exit kernelsu_exit(void)
 	ksu_feature_exit();
 	ksu_module_blacklist_exit();
 
+#ifdef CONFIG_KSU_SAMSUNG_COMPAT
+	ksu_samsung_compat_exit();
+#endif
 	put_cred(ksu_cred);
 }
 

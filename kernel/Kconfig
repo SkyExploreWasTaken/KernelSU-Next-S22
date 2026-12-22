@@ -43,4 +43,21 @@ config KSU_X86_PATCH_SYSCALL_DISPATCHER
 	  Dynamically patch x64's hardened syscall dispatcher to support syscall hooks. This is a
 	  replacement for a kernel source code patch, and is useful for x86_64 LKM mode.
 
+config KSU_SAMSUNG_COMPAT
+	bool "Samsung KDP/RKP/DEFEX and CFI compatibility layer"
+	depends on KSU && ARM64
+	default n
+	help
+	  Enable kallsyms-aware symbol resolution, PTE write helpers,
+	  CFI bypass, and Samsung KDP/RKP/DEFEX detection for Exynos
+	  devices (e.g. Galaxy S22 SM-S901B / r0s).
+
+config KSU_SOFT_REBOOT_GUARD
+	bool "Soft reboot guard for volatile late-load LKM"
+	depends on KSU_SAMSUNG_COMPAT
+	default n
+	help
+	  Intercept reboot notifications so userspace soft reboots
+	  can be used to apply modules without losing volatile root.
+
 endmenu
