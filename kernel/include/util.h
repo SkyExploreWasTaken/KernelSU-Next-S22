@@ -8,14 +8,17 @@
 #include <linux/fs.h>
 #include <linux/err.h>
 #include <linux/cred.h>
+#include <linux/ptrace.h>
 
 #include "ksu_kallsyms.h"
+#include "arch.h"
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 #define ksu_close_fd close_fd
 #else
 #define ksu_close_fd ksys_close
 #endif
+
 
 static inline struct file *ksu_filp_open_nonotify(const char *path, int flags)
 {

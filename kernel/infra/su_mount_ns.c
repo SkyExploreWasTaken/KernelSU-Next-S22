@@ -57,6 +57,7 @@ static inline void ksu_get_fs_root(struct fs_struct *fs, struct path *root)
     spin_unlock(&fs->lock);
 }
 
+
 // global mode , need CAP_SYS_ADMIN and CAP_SYS_CHROOT to perform setns
 static void ksu_mnt_ns_global(void)
 {

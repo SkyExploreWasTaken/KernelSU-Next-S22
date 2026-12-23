@@ -7,7 +7,6 @@
 #include <linux/string.h>
 #include <linux/uaccess.h>
 #include <linux/ptrace.h>
-#include <linux/static_key.h>
 #include <linux/slab.h>
 
 #include "adb_root.h"
@@ -179,8 +178,8 @@ static long do_ksu_adb_root_handle_execve(const char __user *filename_user, stru
 
 long ksu_adb_root_handle_execve(struct pt_regs *regs)
 {
-    if (unlikely(ksu_adb_root_enabled)) {
-        return do_ksu_adb_root_handle_execve((const char __user *)PT_REGS_PARM1(regs), regs,
+    if (unlikely(READ_ONCE(ksu_adb_root_enabled))) {
+        return do_ksu_adb_root_handle_execve((const char __user *)PT_REGS_SYSCALL_PARM1(regs), regs,
                                              (unsigned long *)&PT_REGS_PARM3(regs));
     }
     return 0;

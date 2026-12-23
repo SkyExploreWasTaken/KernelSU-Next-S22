@@ -63,7 +63,7 @@ private fun AboutCardContent() {
             ) {
                 Image(
                     painter = painterResource(id = R.mipmap.ic_launcher_foreground),
-                    contentDescription = "icon",
+                    contentDescription = null,
                     modifier = Modifier.scale(1.5f)
                 )
             }
@@ -89,7 +89,7 @@ private fun AboutCardContent() {
                 val annotatedString = AnnotatedString.fromHtml(
                     htmlString = stringResource(
                         id = R.string.about_source_code,
-                        "<b><a href=\"https://github.com/sarabpal-dev/KernelSU-Next\">GitHub</a></b>"
+                        "<b><a href=\"https://github.com/SkyExploreWasTaken/KernelSU-Next-S22\">GitHub</a></b>"
                     ),
                     linkStyles = TextLinkStyles(
                         style = SpanStyle(

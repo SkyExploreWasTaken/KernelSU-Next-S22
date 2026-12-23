@@ -24,6 +24,11 @@ apksign {
 
 android {
     namespace = "com.rifsxd.ksunext"
+    defaultConfig {
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+    }
 
     buildTypes {
         release {
@@ -156,4 +161,5 @@ dependencies {
     implementation(libs.lsposed.cxx)
 
     implementation(libs.mmrl.ui)
+    implementation("androidx.biometric:biometric:1.2.0-alpha05")
 }
